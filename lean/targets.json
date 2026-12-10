@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121459-4309-oeis-a396794-triple-iterate-product-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794, with $a(1)=1$ and\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\nProve that $4\\mid a(n)$ for every natural number $n>1$.",
+          "title": "Hanna’s modulo 4 conjecture for OEIS A396794",
+          "value": "The conjecture determines the reduction of the entire normalized generating series modulo $4$. That reduction is $x$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是 OEIS A396794 的普通生成级数，满足 $a(1)=1$ 和\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\n证明对每个大于 $1$ 的自然数 $n$，都有 $4\\mid a(n)$。",
+          "title": "Hanna 关于 OEIS A396794 的模 4 猜想",
+          "value": "这条猜想确定了整个规范化生成级数模 $4$ 的化简结果，即 $x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A396794, COMMENTS, sole conjecture. “Conjecture: a(n) == 0 (mod 4) for n > 1.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396794. TrureTuring proved the full conjecture in D5.S1.Recurrence.Invariants.TripleIterateProductModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
+        "sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155"
+      },
+      "state": "preparing",
+      "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
+    }
+  }
 }
