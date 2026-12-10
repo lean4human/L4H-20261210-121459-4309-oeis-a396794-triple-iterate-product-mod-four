@@ -31,11 +31,11 @@
         "locator": "A396794, COMMENTS, sole conjecture. “Conjecture: a(n) == 0 (mod 4) for n > 1.”",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396794. TrureTuring proved the full conjecture in D5.S1.Recurrence.Invariants.TripleIterateProductModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
-        "sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155"
+        "revision": "591759138c1f8811e9857df9d22af6b0999a4e3c",
+        "sha256": "e37160ddf66248d9e447709b994ac112a3d825efa50e8c96c52ac9591e38aa1f"
       },
       "state": "preparing",
-      "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
+      "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
     }
   }
 }
