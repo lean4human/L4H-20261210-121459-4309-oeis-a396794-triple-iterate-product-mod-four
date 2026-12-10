@@ -24,6 +24,30 @@
           "value": "这条猜想确定了整个规范化生成级数模 $4$ 的化简结果，即 $x$。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant term is fixed at zero and the coefficient of X is fixed at one. Divisibility starts at n = 2 and includes every higher natural degree.",
+        "correspondence": {
+          "conclusion": "For every natural number n strictly greater than one, the integer 4 divides coeff n A. This is the positive modulo-four assertion in COMMENTS.",
+          "correspondence": "For an admissible A, unfolding iterate identifies its functional equation with the upstream equation. The fixed existence and uniqueness statements identify the original named series with every A satisfying the Lean hypotheses.",
+          "definitions": "The source gives the ordinary integer series starting at degree one. The degree-n coefficient is coeff n A, the third compositional iterate is (A.subst A).subst A, and * is the ordinary series product.",
+          "hypotheses": "A is an integer formal series with constant coefficient zero, degree-one coefficient one, and A times its third compositional iterate equal to X squared plus sixteen X cubed.",
+          "reviewer": "site-review-w0Cogq1nuQTHCAJWBaywFEgbeZ6ucqw6p30tm-rK9HY",
+          "scope": "The target captures all indices in the sole conjecture. FORMULA (2) and (3) are stated identities, EXAMPLE gives data, and CROSSREFS lists neighboring OEIS entries.",
+          "source_statement": "OEIS A396794 COMMENTS states the sole conjecture, “Conjecture: a(n) == 0 (mod 4) for n > 1.” NAME, FORMULA (1) and EXAMPLE identify its generating series."
+        },
+        "dependencies": "The frozen target uses Mathlib formal series substitution. The separately staged proof imports the pinned TrureTuring module and uses generating_unique and hanna_conjecture.",
+        "domains": "PowerSeries ℤ models the ordinary integer formal series, ℕ models the degree index, and the computed coefficient and its divisibility relation are over ℤ.",
+        "evidence": {
+          "audit_sha256": "af48488896cb9cbf2b6d1ad58361448d49ef925edffa13386c8e5c9a44a06908",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fff0dc8130435400b8f19add64d733c8b5c498916d61b4dbd187bcbc6ae6d6da"
+        },
+        "nonvacuity": "At the pinned TrureTuring revision, generating_equation provides a concrete normalized witness and the bound n > 1 includes the first example n = 2.",
+        "preparer": "site-publication-7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
+        "reviewer": "site-review-w0Cogq1nuQTHCAJWBaywFEgbeZ6ucqw6p30tm-rK9HY",
+        "source_sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155",
+        "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
         "sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
     }
   }
