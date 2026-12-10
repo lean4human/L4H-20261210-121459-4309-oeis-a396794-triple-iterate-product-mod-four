@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794",
+      "id": "integer-ordinary-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $a(n)$ is $[x^n]A(x)$. The degree-zero coefficient is $0$, and the degree-one coefficient is $1$",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$",
+      "id": "triple-composition-product",
+      "lean_fragment": "A * ((A.subst A).subst A) = X ^ 2 + 16 * X ^ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $4\\mid a(n)$ for every natural number $n>1$.",
+      "id": "universal-mod-four",
+      "lean_fragment": "∀ n : ℕ, 1 < n → 4 ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the entire COMMENTS conjecture. It uses a universal integer formal power series statement with the original normalization and product identity, and expresses the congruence by integer divisibility at every degree greater than one.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A396794, whose AUTHOR line is dated June 7, 2026. TrureTuring supplies the later formal proof and its existence and uniqueness companions at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "This conjecture asks whether a functional equation involving ordinary multiplication and self-composition determines the reduction of every higher coefficient of a normalized integer generating series modulo four.",
+      "statement": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794, with $a(1)=1$ and\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\nProve that $4\\mid a(n)$ for every natural number $n>1$.",
+      "title": "Hanna’s modulo 4 conjecture for OEIS A396794"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原条目的规范化和乘积方程，对满足这些条件的整数形式幂级数，断言每个大于一的自然数次数上的系数都被四整除。",
+      "credit": "猜想由 Paul D. Hanna 在 OEIS A396794 的 COMMENTS 栏提出，AUTHOR 栏署期为 2026 年 6 月 7 日。后续形式化证明及存在唯一性由 TrureTuring 在固定提交给出。",
+      "motivation": "这条猜想考察普通乘法与自复合共同给出的函数方程，是否迫使规范化整数生成级数的所有高次项系数模四为零。",
+      "statement": "设 $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是 OEIS A396794 的普通生成级数，满足 $a(1)=1$ 和\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\n证明对每个大于 $1$ 的自然数 $n$，都有 $4\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A396794 的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121459-4309-oeis-a396794-triple-iterate-product-mod-four",
+  "review_scope": {
+    "boundary_cases": "The constant term is fixed at zero and the coefficient of X is fixed at one. Divisibility starts at n = 2 and includes every higher natural degree.",
+    "correspondence": {
+      "conclusion": "For every natural number n strictly greater than one, the integer 4 divides coeff n A. This is the positive modulo-four assertion in COMMENTS.",
+      "correspondence": "For an admissible A, unfolding iterate identifies its functional equation with the upstream equation. The fixed existence and uniqueness statements identify the original named series with every A satisfying the Lean hypotheses.",
+      "definitions": "The source gives the ordinary integer series starting at degree one. The degree-n coefficient is coeff n A, the third compositional iterate is (A.subst A).subst A, and * is the ordinary series product.",
+      "hypotheses": "A is an integer formal series with constant coefficient zero, degree-one coefficient one, and A times its third compositional iterate equal to X squared plus sixteen X cubed.",
+      "reviewer": "site-review-w0Cogq1nuQTHCAJWBaywFEgbeZ6ucqw6p30tm-rK9HY",
+      "scope": "The target captures all indices in the sole conjecture. FORMULA (2) and (3) are stated identities, EXAMPLE gives data, and CROSSREFS lists neighboring OEIS entries.",
+      "source_statement": "OEIS A396794 COMMENTS states the sole conjecture, “Conjecture: a(n) == 0 (mod 4) for n > 1.” NAME, FORMULA (1) and EXAMPLE identify its generating series."
+    },
+    "dependencies": "The frozen target uses Mathlib formal series substitution. The separately staged proof imports the pinned TrureTuring module and uses generating_unique and hanna_conjecture.",
+    "domains": "PowerSeries ℤ models the ordinary integer formal series, ℕ models the degree index, and the computed coefficient and its divisibility relation are over ℤ.",
+    "nonvacuity": "At the pinned TrureTuring revision, generating_equation provides a concrete normalized witness and the bound n > 1 includes the first example n = 2.",
+    "preparer": "site-publication-7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
+    "reviewer": "site-review-w0Cogq1nuQTHCAJWBaywFEgbeZ6ucqw6p30tm-rK9HY",
+    "source_sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155",
+    "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A396794, COMMENTS, sole conjecture. “Conjecture: a(n) == 0 (mod 4) for n > 1.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396794. TrureTuring proved the full conjecture in D5.S1.Recurrence.Invariants.TripleIterateProductModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "7b1bdb504a67d39559e07de71e65ac5cc8c3b006",
+    "sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155"
+  },
+  "source_digest": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155",
+  "sources": {
+    "README.md": {
+      "sha256": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Hanna's modulo 4 conjecture in OEIS A396794, COMMENTS. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A * ((A.subst A).subst A) = X ^ 2 + 16 * X ^ 3 →\n    ∀ n : ℕ, 1 < n → 4 ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "bc13638c8251516ebfdecba0bfe09338c3d39bf0f6786f37363203473b38b3c4"
+  },
+  "target_id": "proposition"
+}

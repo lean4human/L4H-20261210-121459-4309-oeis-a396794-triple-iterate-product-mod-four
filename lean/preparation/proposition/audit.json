@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The displayed generating series begins at degree one. Lean represents degree zero through constantCoeff A and the linear coefficient through coeff 1 A.",
+      "clause": "integer-ordinary-series",
+      "conclusion": "On this domain the COMMENTS assertion concerns every natural index greater than one and exactly the corresponding ordinary integer coefficient.",
+      "definitions": "FORMULA introduces the ordinary generating series indexed from one, and the displayed integer entries are its coefficients. PowerSeries ℤ is the type of integer formal power series, and coeff n A means the ordinary coefficient of degree n.",
+      "dependencies": "The target imports Mathlib's formal power series substitution. The source-to-target identification of the named series uses the separate fixed existence and uniqueness companions.",
+      "hypotheses": "The sum beginning at degree one gives a zero constant coefficient. The initial coefficient and defining equation are retained as separate premises in the target.",
+      "nonvacuity": "The fixed generating_equation theorem at lines 389–392 gives a normalized integer series satisfying the same product equation, so the quantified domain has a witness.",
+      "quantifiers": "The source names the normalized generating series for this sequence. Lean quantifies over all integer series satisfying its normalization and equation. The separately registered uniqueness result identifies those series with the named series.",
+      "scope_and_credit": "The sequence and the ordinary generating series are Hanna's in OEIS A396794 NAME, FORMULA and EXAMPLE. The companion Lean results are due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one fix the branch. The desired congruence starts at n = 2, and the linear coefficient equals one.",
+      "clause": "normalization",
+      "conclusion": "The normalized series satisfying the defining product equation is the series whose higher coefficients the conjecture asserts are divisible by four.",
+      "definitions": "The constant and degree-one conditions encode a(0) = 0 and a(1) = 1. The coefficient notation [x^n]A(x) denotes coeff n A.",
+      "dependencies": "FORMULA introduction and EXAMPLE supply this branch in the source. The statement uses Mathlib's constantCoeff and coeff operations on integer series.",
+      "hypotheses": "FORMULA's lower summation index and EXAMPLE's leading x give the two conditions. The coefficients 4 and −36 in the example are illustrative source data.",
+      "nonvacuity": "Upstream generating_equation exhibits both normalization equalities for its constructed series alongside the functional equation.",
+      "quantifiers": "Both normalization conditions apply to the same universally bound series A before Lean quantifies over the coefficient index n.",
+      "scope_and_credit": "The normalization comes from Hanna's generating series data. TrureTuring proves existence and uniqueness for that normalization in the fixed Lean file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The powers on the right are two and three. The leading terms of both factors are x, consistent with the degree-two coefficient of one.",
+      "clause": "triple-composition-product",
+      "conclusion": "With this equation and the normalization, the theorem to prove concerns the coefficients of A itself, exactly as the COMMENTS congruence states.",
+      "definitions": "The second factor A(A(A(x))) is the third compositional iterate. Two successive self-substitutions of A give ((A.subst A).subst A), and the outside operation is series multiplication.",
+      "dependencies": "The frozen target uses Mathlib substitution. The citation proof unfolds TrureTuring's iterate at three using HasSubst A from the zero constant term.",
+      "hypotheses": "FORMULA (1) gives the right-hand side x squared plus sixteen times x cubed. The zero constant term makes the formal self-substitutions well-defined on this domain.",
+      "nonvacuity": "The fixed generating_equation witness satisfies this very identity after unfolding three composition steps and using substitution into X.",
+      "quantifiers": "The equation is a single identity of entire formal series for the bound A. It is a premise for every coefficient index in the target.",
+      "scope_and_credit": "A396794 NAME and FORMULA (1) give this equation. FORMULA (2) and (3) are displayed identities, and COMMENTS contains the divisibility conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible natural index is two. Degrees zero and one are outside the assertion, consistent with a(1) = 1 and the stated lower bound.",
+      "clause": "universal-mod-four",
+      "conclusion": "The positive conclusion is divisibility by four at every eligible index of A. It asks for the same congruence as Hanna's conjecture.",
+      "definitions": "The coefficient a(n) is the degree-n coefficient of A. Integer divisibility 4 ∣ coeff n A expresses the source congruence a(n) == 0 (mod 4).",
+      "dependencies": "The proof submission uses generating_unique to rewrite A to generatingSeries, and then hanna_conjecture at the original n and hypothesis 1 < n.",
+      "hypotheses": "This assertion is conditional on integer coefficients, the two normalization equations and the full formal-series product identity already bound in the target.",
+      "nonvacuity": "The upstream generating_equation gives an admissible A, and n = 2 is an admissible index. The displayed a(2) = 4 illustrates this first case.",
+      "quantifiers": "The source says n > 1, and its ordinary generating series indexes coefficients by natural degree. Lean has every natural n with the strict guard 1 < n.",
+      "scope_and_credit": "Paul D. Hanna is credited for the sole conjecture in OEIS A396794 COMMENTS. TrureTuring supplies the later formal proof of the full quantified claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fff0dc8130435400b8f19add64d733c8b5c498916d61b4dbd187bcbc6ae6d6da",
+  "repository": "lean4human/L4H-20261210-121459-4309-oeis-a396794-triple-iterate-product-mod-four",
+  "reviewer_operation": "site-review-w0Cogq1nuQTHCAJWBaywFEgbeZ6ucqw6p30tm-rK9HY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full fixed OEIS A396794 entry has one explicit conjecture in COMMENTS, at HTML lines 197–200. NAME and FORMULA (1) specify the same product of the series and its third compositional iterate. The sum from degree one and the leading term x in EXAMPLE give both normalization conditions, and natural coefficient indices give the strict n > 1 scope. The frozen README and Target retain every one of these obligations. FORMULA (2) and (3), the tabulation, program and example iterates are supplied data and identities. CROSSREFS identifies separate adjacent sequences. The fixed archive repeats the single question and records the separate existence, uniqueness and divisibility declarations.",
+  "source_digest": "4fc20d37a7bb58f19cc9b295992fc3e0e164e297608984dc340905e65352c155",
+  "target_id": "proposition"
+}
