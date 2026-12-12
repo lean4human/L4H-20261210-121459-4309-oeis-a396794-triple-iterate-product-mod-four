@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient function is defined at degree zero too. The positive starting degree in the manuscript is enforced by the next hypothesis.",
+      "clause": "integer-series-domain",
+      "conclusion": "The divisibility conclusion concerns the coefficient taken from this same series at the quantified index.",
+      "definitions": "The indexed sum presents the series as a formal power series over the integers. Its coefficient at each degree is the sequence entry, as detailed in the manuscript definitions.",
+      "dependencies": "The Lean power series and coefficient operations come from the imported Mathlib power series substitution module.",
+      "hypotheses": "The generating series is subject to the two normalization hypotheses and the full compositional product equation in the following clauses.",
+      "nonvacuity": "The pinned generating equation gives an integer formal series satisfying all the hypotheses, including the specified normalization.",
+      "quantifiers": "Lean quantifies over every integer formal power series before introducing any normalization hypothesis.",
+      "scope_and_credit": "Hanna’s OEIS formula introduces the ordinary generating series and the integer sequence entries. The Lean binder expresses this setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is fixed to zero and the final divisibility conclusion starts strictly above degree one.",
+      "clause": "zero-constant-coefficient",
+      "conclusion": "This condition participates in the antecedent of the divisibility conjecture and permits substitution into the original series.",
+      "definitions": "The constant coefficient is the coefficient of degree zero. The manuscript starts the generating series at degree one.",
+      "dependencies": "Mathlib’s constant coefficient map and its substitution condition are used for the same original integer series.",
+      "hypotheses": "The target explicitly assumes that the constant coefficient is zero, as stated in the manuscript and encoded by the OEIS starting degree.",
+      "nonvacuity": "The fixed upstream generating equation supplies the zero constant coefficient of its particular normalized series.",
+      "quantifiers": "The zero constant coefficient condition applies to each integer power series in the outer universal quantifier.",
+      "scope_and_credit": "The starting degree is specified in Hanna’s first formula introduction. The archive records the matching zero constant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is fixed to one and excluded by the strict lower bound on the indices in the conclusion.",
+      "clause": "unit-linear-coefficient",
+      "conclusion": "The unit linear coefficient selects the normalized series in the antecedent of the universal divisibility claim.",
+      "definitions": "The degree one coefficient in the manuscript is the first sequence entry and is selected by the Lean coefficient map at one.",
+      "dependencies": "This condition uses the integer coefficient map on the same series as the zero constant term and product equation.",
+      "hypotheses": "The manuscript states that the first coefficient equals one, as displayed by the leading term in the OEIS example.",
+      "nonvacuity": "The fixed upstream generating equation explicitly gives the coefficient of degree one of its normalized series.",
+      "quantifiers": "The unit linear coefficient condition applies to each integer power series satisfying the outer hypotheses.",
+      "scope_and_credit": "Hanna’s example and first listed coefficient identify the normalization. The uniqueness theorem uses this same linear term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation is a formal power series identity in all degrees. The exponents on the right are exactly two and three.",
+      "clause": "third-iterate-product-equation",
+      "conclusion": "The product identity is a hypothesis for deriving divisibility of each higher coefficient and has the same right hand side as the first OEIS formula.",
+      "definitions": "The local binding forms the second compositional iterate and substituting the original series into it gives the third iterate.",
+      "dependencies": "The zero constant coefficient supplies the Mathlib substitution condition. Each of the two substitution steps uses the original series as input.",
+      "hypotheses": "The original series multiplied by its third compositional iterate equals the sum of the square and sixteen times the cube of the indeterminate.",
+      "nonvacuity": "The pinned generating equation exhibits a normalized integer series whose product with its third iterate satisfies this equality.",
+      "quantifiers": "The product equation is assumed as an equality of full formal power series for each series satisfying the two normalization conditions.",
+      "scope_and_credit": "Hanna’s first numbered formula specifies this product. The remaining numbered formulas and initial examples are descriptive material.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is included as the first eligible index. Degrees zero and one are outside the strict index bound.",
+      "clause": "universal-divisibility",
+      "conclusion": "Four divides the coefficient in each eligible degree, which is equivalent to being congruent to zero modulo four.",
+      "definitions": "The Lean divisibility relation is applied to four and the integer coefficient of the same series at the given index.",
+      "dependencies": "The statement uses natural number order and integer divisibility. The fixed upstream theorem proves the same direction for the normalized series.",
+      "hypotheses": "The conclusion is conditional on the zero constant coefficient, the unit linear coefficient and the exact defining product equation.",
+      "nonvacuity": "The pinned existence statement supplies a normalized series and the pinned uniqueness theorem identifies any series in the target with it.",
+      "quantifiers": "For every natural index strictly greater than one the conclusion asserts divisibility of its integer coefficient by four.",
+      "scope_and_credit": "This is Hanna’s sole conjecture in the OEIS entry. Trureturing’s later theorem covers the entire index range and is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1091263d0a3a1816cb372b0e71d6838f989926560d3fed7a1c787d7563bc06e2",
+  "repository": "lean4human/L4H-20261210-121459-4309-oeis-a396794-triple-iterate-product-mod-four",
+  "reviewer_operation": "site-review-DHFjE7DEB8_gncg5_FxW39gPJ8YHXE15IWGyPsJvfVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole OEIS conjecture in Comments supplies the universal index range and the divisibility assertion. The first numbered formula and its introduction specify the generating series and its product equation, while the example gives the normalization. The target includes the integer coefficient ring, both normalization constraints, the full third iterate product equality and the complete conclusion for all natural indices greater than one. The pinned equation and uniqueness declarations identify its normalized witnesses with Hanna’s generating series. The other numbered formulas, examples and cross references contribute context to the same entry.",
+  "source_digest": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7",
+  "target_id": "proposition"
+}
