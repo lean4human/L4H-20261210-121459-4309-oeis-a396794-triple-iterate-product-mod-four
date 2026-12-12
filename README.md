@@ -20,11 +20,11 @@ The coefficient $a(n)$ is $[x^n]A(x)$. The degree-zero coefficient is $0$, and t
 
 Authors: Paul D. Hanna
 
-Location: A396794, COMMENTS, sole conjecture. “Conjecture: a(n) == 0 (mod 4) for n > 1.”
+Location: The COMMENTS section of OEIS entry A396794 contains a single conjecture. It asserts divisibility by four for every coefficient of degree greater than one.
 
-Paul D. Hanna posed the conjecture in OEIS A396794. TrureTuring proved the full conjecture in D5.S1.Recurrence.Invariants.TripleIterateProductModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.
+Paul D. Hanna posed the conjecture in OEIS entry A396794. Trureturing later formalized a proof that every coefficient of degree greater than one is divisible by four. The prior-solution reference identifies the fixed theorem.
 
-Previous manuscript commit: `7b1bdb504a67d39559e07de71e65ac5cc8c3b006`
+Previous manuscript commit: `591759138c1f8811e9857df9d22af6b0999a4e3c`
 
 ## 中文题面
 
@@ -33,6 +33,14 @@ $$
 A(x)\,A(A(A(x)))=x^2+16x^3.
 $$
 证明对每个大于 $1$ 的自然数 $n$，都有 $4\mid a(n)$。
+
+## Mathematical value
+
+The conjecture determines the reduction of the entire normalized generating series modulo four. The reduced series consists of the formal indeterminate alone.
+
+## 中文价值说明
+
+这条猜想确定了整个规范化生成级数模四约化后的结果。约化后的级数只剩形式变量的一次项，系数为一。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
