@@ -16,23 +16,23 @@
         "en": {
           "statement": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794, with $a(1)=1$ and\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\nProve that $4\\mid a(n)$ for every natural number $n>1$.",
           "title": "Hanna’s modulo 4 conjecture for OEIS A396794",
-          "value": "The conjecture determines the reduction of the entire normalized generating series modulo $4$. That reduction is $x$."
+          "value": "The conjecture determines the reduction of the entire normalized generating series modulo four. The reduced series consists of the formal indeterminate alone."
         },
         "zh": {
           "statement": "设 $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是 OEIS A396794 的普通生成级数，满足 $a(1)=1$ 和\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\n证明对每个大于 $1$ 的自然数 $n$，都有 $4\\mid a(n)$。",
           "title": "Hanna 关于 OEIS A396794 的模 4 猜想",
-          "value": "这条猜想确定了整个规范化生成级数模 $4$ 的化简结果，即 $x$。"
+          "value": "这条猜想确定了整个规范化生成级数模四约化后的结果。约化后的级数只剩形式变量的一次项，系数为一。"
         }
       },
       "source": {
         "authors": [
           "Paul D. Hanna"
         ],
-        "locator": "A396794, COMMENTS, sole conjecture. “Conjecture: a(n) == 0 (mod 4) for n > 1.”",
+        "locator": "The COMMENTS section of OEIS entry A396794 contains a single conjecture. It asserts divisibility by four for every coefficient of degree greater than one.",
         "path": "README.md",
-        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396794. TrureTuring proved the full conjecture in D5.S1.Recurrence.Invariants.TripleIterateProductModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "591759138c1f8811e9857df9d22af6b0999a4e3c",
-        "sha256": "e37160ddf66248d9e447709b994ac112a3d825efa50e8c96c52ac9591e38aa1f"
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS entry A396794. Trureturing later formalized a proof that every coefficient of degree greater than one is divisible by four. The prior-solution reference identifies the fixed theorem.",
+        "revision": "243f5e579d9656805f84e6d13b32b444825b5ec6",
+        "sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7"
       },
       "state": "preparing",
       "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
