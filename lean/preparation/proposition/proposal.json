@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794",
+      "id": "integer-series-domain",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree-zero coefficient is $0$",
+      "id": "zero-constant-coefficient",
+      "lean_fragment": "constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(1)=1$",
+      "id": "unit-linear-coefficient",
+      "lean_fragment": "coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$",
+      "id": "third-iterate-product-equation",
+      "lean_fragment": "A * (let A₂ : PowerSeries ℤ := A.subst A\n         A₂.subst A) = X ^ 2 + 16 * X ^ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $4\\mid a(n)$ for every natural number $n>1$.",
+      "id": "universal-divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 < n → 4 ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-243f5e579d9656805f84e6d13b32b444825b5ec6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses Hanna’s full divisibility conjecture for every normalized integer formal power series satisfying the defining product equation.",
+      "credit": "Paul D. Hanna posed the conjecture in the Comments section of the OEIS entry A396794. Trureturing later formalized a proof covering every degree greater than one.",
+      "motivation": "This conjecture determines the reduction modulo four of the entire normalized generating series. Only the degree one term remains, with coefficient one.",
+      "statement": "Let $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396794, with $a(1)=1$ and\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\nProve that $4\\mid a(n)$ for every natural number $n>1$.",
+      "title": "Hanna’s modulo 4 conjecture for OEIS A396794"
+    },
+    "zh": {
+      "contribution": "Lean 命题完整表达 Hanna 的整除猜想，涵盖所有满足定义乘积方程和规范化条件的整系数形式幂级数。",
+      "credit": "Paul D. Hanna 在 OEIS 条目 A396794 的评论栏提出这条猜想。Trureturing 随后给出形式化证明，表明每个次数大于一的系数都能被四整除。",
+      "motivation": "这条猜想确定了整个规范化生成级数模四约化后的结果。约化后的级数只剩系数为一的一次项。",
+      "statement": "设 $A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是 OEIS A396794 的普通生成级数，满足 $a(1)=1$ 和\n$$\nA(x)\\,A(A(A(x)))=x^2+16x^3.\n$$\n证明对每个大于 $1$ 的自然数 $n$，都有 $4\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A396794 的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121459-4309-oeis-a396794-triple-iterate-product-mod-four",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is zero, the coefficient of degree one is one, and the conclusion begins at degree two.",
+    "correspondence": {
+      "conclusion": "Each integer coefficient at a natural index strictly greater than one is divisible by four.",
+      "correspondence": "The PowerSeries binder fixes the coefficient ring. The two coefficient hypotheses fix normalization, the local binding encodes the iterated factor, and the strict natural index bound and integer divisibility give the stated conclusion.",
+      "definitions": "The ordinary generating series has integer coefficients. An entry is its coefficient at the indicated natural degree and iteration is composition by the same series.",
+      "hypotheses": "The constant coefficient vanishes and the linear coefficient is one. The series times its third compositional iterate equals the square of the indeterminate plus sixteen times its cube.",
+      "reviewer": "site-review-DHFjE7DEB8_gncg5_FxW39gPJ8YHXE15IWGyPsJvfVo",
+      "scope": "The review covers Hanna’s one explicit conjecture in the Comments section. The definition and example select the normalized series, and Trureturing’s formalization proves the full conjecture.",
+      "source_statement": "Hanna asks whether every coefficient of degree greater than one in OEIS A396794 is divisible by four."
+    },
+    "dependencies": "The target uses the Mathlib power series substitution module. The earlier formal solution supplies the generating equation, uniqueness and the divisibility theorem.",
+    "domains": "The series is an integer formal power series and its coefficients are indexed by natural degrees. The functional equation is an identity in the formal power series ring.",
+    "nonvacuity": "The pinned generating equation establishes existence with both normalizations. The pinned uniqueness theorem identifies every series satisfying these hypotheses with the generating series.",
+    "preparer": "site-publication-243f5e579d9656805f84e6d13b32b444825b5ec6",
+    "reviewer": "site-review-DHFjE7DEB8_gncg5_FxW39gPJ8YHXE15IWGyPsJvfVo",
+    "source_sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7",
+    "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The COMMENTS section of OEIS entry A396794 contains a single conjecture. It asserts divisibility by four for every coefficient of degree greater than one.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS entry A396794. Trureturing later formalized a proof that every coefficient of degree greater than one is divisible by four. The prior-solution reference identifies the fixed theorem.",
+    "revision": "243f5e579d9656805f84e6d13b32b444825b5ec6",
+    "sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7"
+  },
+  "source_digest": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7",
+  "sources": {
+    "README.md": {
+      "sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Hanna's modulo 4 conjecture in OEIS A396794, COMMENTS. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A * (let A₂ : PowerSeries ℤ := A.subst A\n         A₂.subst A) = X ^ 2 + 16 * X ^ 3 →\n    ∀ n : ℕ, 1 < n → 4 ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
+  },
+  "target_id": "proposition"
+}

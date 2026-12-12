@@ -24,6 +24,30 @@
           "value": "这条猜想确定了整个规范化生成级数模四约化后的结果。约化后的级数只剩形式变量的一次项，系数为一。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient is zero, the coefficient of degree one is one, and the conclusion begins at degree two.",
+        "correspondence": {
+          "conclusion": "Each integer coefficient at a natural index strictly greater than one is divisible by four.",
+          "correspondence": "The PowerSeries binder fixes the coefficient ring. The two coefficient hypotheses fix normalization, the local binding encodes the iterated factor, and the strict natural index bound and integer divisibility give the stated conclusion.",
+          "definitions": "The ordinary generating series has integer coefficients. An entry is its coefficient at the indicated natural degree and iteration is composition by the same series.",
+          "hypotheses": "The constant coefficient vanishes and the linear coefficient is one. The series times its third compositional iterate equals the square of the indeterminate plus sixteen times its cube.",
+          "reviewer": "site-review-DHFjE7DEB8_gncg5_FxW39gPJ8YHXE15IWGyPsJvfVo",
+          "scope": "The review covers Hanna’s one explicit conjecture in the Comments section. The definition and example select the normalized series, and Trureturing’s formalization proves the full conjecture.",
+          "source_statement": "Hanna asks whether every coefficient of degree greater than one in OEIS A396794 is divisible by four."
+        },
+        "dependencies": "The target uses the Mathlib power series substitution module. The earlier formal solution supplies the generating equation, uniqueness and the divisibility theorem.",
+        "domains": "The series is an integer formal power series and its coefficients are indexed by natural degrees. The functional equation is an identity in the formal power series ring.",
+        "evidence": {
+          "audit_sha256": "cac74f1410bb6e74670d1671bd08d12b41e300829df945497c2f16ba455ba547",
+          "owner_pull_request": 2,
+          "proposal_sha256": "1091263d0a3a1816cb372b0e71d6838f989926560d3fed7a1c787d7563bc06e2"
+        },
+        "nonvacuity": "The pinned generating equation establishes existence with both normalizations. The pinned uniqueness theorem identifies every series satisfying these hypotheses with the generating series.",
+        "preparer": "site-publication-243f5e579d9656805f84e6d13b32b444825b5ec6",
+        "reviewer": "site-review-DHFjE7DEB8_gncg5_FxW39gPJ8YHXE15IWGyPsJvfVo",
+        "source_sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7",
+        "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "243f5e579d9656805f84e6d13b32b444825b5ec6",
         "sha256": "6bcbe82ff6e73ee75407ba43d0c7793f13b7320e8c08b4897f4d71a214a755b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "271893094911449d14677258b13c3585204ef9d9a5a2aa9cf25e8da9ab887df2"
     }
   }
